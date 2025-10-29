@@ -1,0 +1,83 @@
+[package]
+name = "quantumshield"
+version = "1.0.0"
+edition = "2021"
+authors = ["QuantumShield Contributors"]
+description = "Post-Quantum Cryptography library implementing NIST-standardized algorithms"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/yourusername/quantumshield"
+keywords = ["cryptography", "post-quantum", "kyber", "dilithium", "pqc"]
+categories = ["cryptography", "security"]
+
+[lib]
+name = "quantumshield"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Post-Quantum Cryptography
+oqs = "0.9"
+pqcrypto = "0.17"
+pqcrypto-kyber = "0.8"
+pqcrypto-dilithium = "0.5"
+
+# Async runtime
+tokio = { version = "1.35", features = ["full"] }
+async-trait = "0.1"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+bincode = "1.3"
+
+# Cryptographic utilities
+rand = "0.8"
+rand_core = { version = "0.6", features = ["getrandom"] }
+zeroize = { version = "1.7", features = ["derive"] }
+
+# Error handling
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Logging
+log = "0.4"
+env_logger = "0.11"
+
+# TLS integration
+rustls = { version = "0.21", features = ["dangerous_configuration"] }
+tokio-rustls = "0.24"
+
+# FFI bindings
+libc = "0.2"
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+proptest = "1.4"
+hex = "0.4"
+tempfile = "3.8"
+
+[build-dependencies]
+cc = "1.0"
+bindgen = "0.69"
+
+[features]
+default = ["std", "kyber", "dilithium", "tls"]
+std = []
+kyber = ["pqcrypto-kyber"]
+dilithium = ["pqcrypto-dilithium"]
+tls = ["rustls", "tokio-rustls"]
+experimental = []
+
+[[bench]]
+name = "pqc_benchmark"
+harness = false
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+
+[profile.bench]
+opt-level = 3
+lto = true
+codegen-units = 1

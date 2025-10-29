@@ -1,0 +1,70 @@
+# Build directories
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
+!CMakeLists.txt
+
+# Rust/Cargo
+target/
+Cargo.lock
+**/*.rs.bk
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.tox/
+*.log
+
+# Documentation
+docs/_build/
+docs/api/_build/
+
+# Libraries
+lib/
+*.so
+*.dll
+*.dylib
+*.a
+*.lib
+
+# Temporary files
+*.tmp
+*.bak
+.cache/
+
+# Keys and secrets (NEVER commit!)
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+
+# OS
+Thumbs.db
+.Trashes
+
+# Package managers
+node_modules/
+.npm/
