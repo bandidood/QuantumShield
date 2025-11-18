@@ -37,13 +37,7 @@ endif()
 # Main library sources
 set(QUANTUMSHIELD_SOURCES
     src/kyber/kem.c
-    src/kyber/keygen.c
-    src/kyber/encaps.c
-    src/kyber/decaps.c
     src/dilithium/signature.c
-    src/dilithium/keygen.c
-    src/dilithium/sign.c
-    src/dilithium/verify.c
 )
 
 # Create main library
@@ -53,18 +47,19 @@ target_link_libraries(quantumshield
     ${OPENSSL_LIBRARIES}
 )
 
-# TLS integration module
-if(ENABLE_OPENSSL_INTEGRATION)
-    add_library(quantumshield_tls
-        src/tls/pqc_tls.c
-        src/tls/context.c
-        src/tls/handshake.c
-    )
-    target_link_libraries(quantumshield_tls
-        quantumshield
-        ${OPENSSL_LIBRARIES}
-    )
-endif()
+# TLS integration module (placeholder - not yet implemented)
+# TODO: Implement TLS integration modules
+# if(ENABLE_OPENSSL_INTEGRATION)
+#     add_library(quantumshield_tls
+#         src/tls/pqc_tls.c
+#         src/tls/context.c
+#         src/tls/handshake.c
+#     )
+#     target_link_libraries(quantumshield_tls
+#         quantumshield
+#         ${OPENSSL_LIBRARIES}
+#     )
+# endif()
 
 # Install headers
 install(DIRECTORY include/quantumshield
@@ -79,12 +74,13 @@ install(TARGETS quantumshield
     RUNTIME DESTINATION bin
 )
 
-if(ENABLE_OPENSSL_INTEGRATION)
-    install(TARGETS quantumshield_tls
-        LIBRARY DESTINATION lib
-        ARCHIVE DESTINATION lib
-    )
-endif()
+# TLS library installation (disabled until implementation)
+# if(ENABLE_OPENSSL_INTEGRATION)
+#     install(TARGETS quantumshield_tls
+#         LIBRARY DESTINATION lib
+#         ARCHIVE DESTINATION lib
+#     )
+# endif()
 
 # Tests
 if(BUILD_TESTS)
